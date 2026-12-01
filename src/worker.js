@@ -6,20 +6,23 @@ const HOST = 'www.autotransport-europa.ch';
 // (HTTP 503). Wieder online: auf false setzen und auf main pushen.
 const OFFLINE = true;
 
+// Text auf der Offline-Seite. Standard: 'Webseite in Process'
+const OFFLINE_TEXT = 'Dušmani crknite';
+
 const OFFLINE_PAGE = `<!DOCTYPE html>
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Webseite in Process</title>
+<title>${OFFLINE_TEXT}</title>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
     background:#8b7355;color:#f6efe4;font-family:system-ui,sans-serif;text-align:center;padding:16px}
   h1{font-weight:500;font-size:1.6rem;margin:0}
 </style>
 </head>
-<body><h1>Webseite in Process</h1></body>
+<body><h1>${OFFLINE_TEXT}</h1></body>
 </html>`;
 
 export default {
