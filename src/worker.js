@@ -7,7 +7,7 @@ const HOST = 'www.autotransport-europa.ch';
 const OFFLINE = true;
 
 // Text auf der Offline-Seite. Standard: 'Webseite in Process'
-const OFFLINE_TEXT = 'Dušmani crknite';
+const OFFLINE_TEXT = 'Webseite in Process';
 
 const OFFLINE_PAGE = `<!DOCTYPE html>
 <html lang="de-CH">
