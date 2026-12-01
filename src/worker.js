@@ -2,12 +2,14 @@
 // https://www.autotransport-europa.ch/... sieht (keine Duplikate).
 const HOST = 'www.autotransport-europa.ch';
 
-// Webseite offline: true = alle Seiten zeigen nur "Webseite in Process"
+// Webseite offline: true = alle Seiten zeigen nur den Wartungshinweis unten
 // (HTTP 503). Wieder online: auf false setzen und auf main pushen.
 const OFFLINE = true;
 
-// Text auf der Offline-Seite. Standard: 'Webseite in Process'
-const OFFLINE_TEXT = 'Webseite in Process';
+// Inhalt der Offline-Seite (Titel im Browser-Tab und Text auf der Seite).
+const OFFLINE_TITLE = 'Wartungsarbeiten';
+const OFFLINE_HTML = `<h1>Wir haben Wartungsarbeiten und bitten Sie um etwas Geduld.</h1>
+<p>Im Notfall für einen Transport wenden Sie sich bitte an <a href="tel:+41799566661">0041 79 956 66 61</a>.</p>`;
 
 const OFFLINE_PAGE = `<!DOCTYPE html>
 <html lang="de-CH">
@@ -15,14 +17,17 @@ const OFFLINE_PAGE = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${OFFLINE_TEXT}</title>
+<title>${OFFLINE_TITLE}</title>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
     background:#8b7355;color:#f6efe4;font-family:system-ui,sans-serif;text-align:center;padding:16px}
-  h1{font-weight:500;font-size:1.6rem;margin:0}
+  main{max-width:36rem}
+  h1{font-weight:500;font-size:1.6rem;margin:0 0 1em;line-height:1.3}
+  p{font-size:1.15rem;margin:0;line-height:1.5}
+  a{color:#f6efe4;font-weight:600;white-space:nowrap;text-decoration-color:#6ca6cd;text-underline-offset:3px}
 </style>
 </head>
-<body><h1>${OFFLINE_TEXT}</h1></body>
+<body><main>${OFFLINE_HTML}</main></body>
 </html>`;
 
 export default {
