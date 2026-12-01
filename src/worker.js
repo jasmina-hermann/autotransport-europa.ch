@@ -2,6 +2,26 @@
 // https://www.autotransport-europa.ch/... sieht (keine Duplikate).
 const HOST = 'www.autotransport-europa.ch';
 
+// Webseite offline: true = alle Seiten zeigen nur einen kurzen Offline-Hinweis
+// (HTTP 503). Wieder online: auf false setzen und auf main pushen.
+const OFFLINE = true;
+
+const OFFLINE_PAGE = `<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offline</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#8b7355;color:#f6efe4;font-family:system-ui,sans-serif;text-align:center;padding:16px}
+  h1{font-weight:500;font-size:1.6rem;margin:0}
+</style>
+</head>
+<body><h1>Diese Webseite ist zurzeit offline.</h1></body>
+</html>`;
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -12,6 +32,17 @@ export default {
       url.protocol = 'https:';
       url.hostname = HOST;
       return Response.redirect(url.toString(), 301);
+    }
+
+    if (OFFLINE) {
+      return new Response(OFFLINE_PAGE, {
+        status: 503,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex',
+        },
+      });
     }
 
     const res = await env.ASSETS.fetch(request);
