@@ -4,7 +4,7 @@ const HOST = 'www.autotransport-europa.ch';
 
 // Webseite offline: true = alle Seiten zeigen nur den Wartungshinweis unten
 // (HTTP 503). Wieder online: auf false setzen und auf main pushen.
-const OFFLINE = true;
+const OFFLINE = false;
 
 // Inhalt der Offline-Seite (Titel im Browser-Tab und Text auf der Seite).
 const OFFLINE_TITLE = 'Wartungsarbeiten';
